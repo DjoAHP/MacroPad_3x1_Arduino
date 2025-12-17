@@ -1,7 +1,7 @@
 # MacroPad - Projet Arduino 3X1
 
-![Schema](C:\devapp\08.MacroPad\IDE\macropad_sketch_V1_3x1\images.readme\Schema.png)
-![PCB](C:\devapp\08.MacroPad\IDE\macropad_sketch_V1_3x1\images.readme\pcb.png)
+![Schema](images.readme\Schema.png)
+![PCB](images.readme\pcb.png)
 
 **Description :**
 Un MacroPad personnalisé avec écran OLED, encodeur rotatif et 3 touches programmables pour différents modes (Bureautique, Stream, Montage).
@@ -39,3 +39,10 @@ Un MacroPad personnalisé avec écran OLED, encodeur rotatif et 3 touches progra
    ```bash
    git clone https://github.com/ton-utilisateur/MacroPad-Projet.git
    ```
+
+## MAJ repo
+
+1. git status
+2. git add .
+3. git commit -m "Description claire des modifications apportées"
+4. git push origin main
