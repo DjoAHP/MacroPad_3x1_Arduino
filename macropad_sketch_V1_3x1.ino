@@ -3,10 +3,17 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <Encoder.h>
-
+// Pour les touches multimédia (volume)
+#include <HID-Project.h>
+#include <HID-Settings.h>
+// ___________________________________
+// ICONS DES MODES
+// #include "mode_bureau.h"
+#include "mode_icons/mode_stream.h"
+#include "mode_icons/mode_davinci.h"
+#include "mode_icons/mode_windows.h"
 // LOGO INTRO
 #include "logo/logo_intro.h"
-
 // ICONS
 #include "icons_h/icons_bureau.h"
 #include "icons_h/icons_stream.h"
@@ -23,17 +30,19 @@
 #include <Fonts/FreeSerifBoldItalic9pt7b.h>
 #include <Fonts/FreeSerifItalic9pt7b.h>
 #include <Fonts/Org_01.h>
-// #include <Fonts/DejaVu_Sans_Bold_9.h>
+// Custom
+#include "Fonts/Orbitron9px.h"
+#include "Fonts/Orbitron_Medium_10.h"
+#include "Fonts/roboto_bold9px.h"
+#include "Fonts/Rock_Salt9px.h"
+#include "Fonts/Schoolbell9px.h"
+#include "Fonts/Syncopate7px.h"
+#include "Fonts/Syncopate_Bold_10.h"
 
-// ICONS DES MODES
-// #include "mode_bureau.h"
-#include "mode_icons/mode_stream.h"
-#include "mode_icons/mode_davinci.h"
-#include "mode_icons/mode_windows.h"
 
-// Pour les touches multimédia (volume)
-#include <HID-Project.h>
-#include <HID-Settings.h>
+
+
+
 
 // ---------- DEFINITION POUR OLED ----------
 #define SCREEN_WIDTH 128
@@ -62,7 +71,7 @@ bool lastButtonStates[3] = { false, false, false };
 
 // ---------- DEFINITION DES MODES ----------
 const char* modes[] = { "Bureautique", "Stream", "DaVinci Resolve" };
-const char* shortModes[] = { "Windows", "OBS", "DaVinci" };  // POUR LE MENU IMAGE
+const char* shortModes[] = { "WINDOWS", "OBS", "DAVINCI" };  // POUR LE MENU IMAGE
 const int NB_MODES = 3;
 int currentMode = 0;
 
@@ -167,7 +176,7 @@ void updateDisplay() {
 
   if (inMainMenu) {
     // Utiliser la police personnalisée pour le nom du mode
-    display.setFont(&FreeSansBold9pt7b);
+    display.setFont(&Orbitron_Medium_10);
 
     // Affichage du nom du mode à gauche avec un espacement
     int textX = 7;   // Espacement de 7 pixels depuis le bord gauche
