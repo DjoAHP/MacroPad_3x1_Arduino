@@ -5,7 +5,7 @@
 #include <Encoder.h>
 
 // LOGO INTRO
-#include "logo_intro.h"
+#include "logo/logo_intro.h"
 
 // ICONS
 #include "icons_h/icons_bureau.h"
@@ -188,7 +188,7 @@ void updateDisplay() {
     display.setTextSize(1);
     if (currentMode == 0) {
       display.setCursor(0, 0);
-      display.print("> Bureau");
+      display.print("> Windows");
       drawIcon(chrome_icon, 22, 15);
       drawIcon(airond_icon, 58, 15);
       drawIcon(davinci_icon, 94, 15);
