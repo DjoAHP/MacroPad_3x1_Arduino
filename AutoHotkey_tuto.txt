@@ -1,0 +1,65 @@
+b. Créer un Script AutoHotkey
+Crée un fichier texte nommé open_apps.ahk et ajoute le contenu suivant :
+ahk
+Copier
+
+; Raccourcis pour ouvrir les applications
+^!c::Run, "C:\Program Files\Google\Chrome\Application\chrome.exe"  ; Ctrl+Alt+C pour ouvrir Chrome
+^!i::Run, "C:\Program Files (x86)\Arduino\arduino.exe"           ; Ctrl+Alt+I pour ouvrir Arduino IDE
+^!d::Run, "C:\Program Files\Blackmagic Design\DaVinci Resolve\Resolve.exe" ; Ctrl+Alt+D pour ouvrir DaVinci Resolve
+
+(Remplace les chemins par ceux de tes applications.)
+c. Exécuter le Script AutoHotkey
+Double-clique sur le fichier open_apps.ahk pour exécuter le script. Tu peux aussi ajouter ce script au démarrage de Windows pour qu'il soit toujours actif.
+
+2. Modifier le Code Arduino pour Envoyer les Raccourcis AutoHotkey
+Modifie la fonction handleButtonPress pour envoyer les raccourcis configurés dans AutoHotkey :
+cpp
+Copier
+
+void handleButtonPress(int buttonIndex) {
+  if (!inMainMenu) {         // Si on est en mode actif
+    if (currentMode == 0) {  // Mode Bureautique
+      if (buttonIndex == 0) {
+        BootKeyboard.press(KEY_LEFT_CTRL);
+        BootKeyboard.press(KEY_LEFT_ALT);
+        BootKeyboard.press('c');
+        BootKeyboard.releaseAll();
+      } else if (buttonIndex == 1) {
+        BootKeyboard.press(KEY_LEFT_CTRL);
+        BootKeyboard.press(KEY_LEFT_ALT);
+        BootKeyboard.press('i');
+        BootKeyboard.releaseAll();
+      } else if (buttonIndex == 2) {
+        BootKeyboard.press(KEY_LEFT_CTRL);
+        BootKeyboard.press(KEY_LEFT_ALT);
+        BootKeyboard.press('d');
+        BootKeyboard.releaseAll();
+      }
+    } else if (currentMode == 1) {  // Mode Stream
+      // ... (le reste de ton code)
+    } else if (currentMode == 2) {  // Mode Davinci Resolve
+      // ... (le reste de ton code)
+    }
+  }
+}
+
+
+3. Explications :
+
+AutoHotkey : Ce logiciel permet de créer des raccourcis clavier globaux qui fonctionnent dans n'importe quel contexte.
+Raccourcis Globaux : Les raccourcis Ctrl+Alt+C, Ctrl+Alt+I, et Ctrl+Alt+D sont configurés pour ouvrir les applications correspondantes.
+
+4. Avantages :
+
+Indépendance du Focus : Les raccourcis AutoHotkey fonctionnent même si aucune fenêtre n'est active.
+Flexibilité : Tu peux facilement modifier les raccourcis ou ajouter de nouvelles applications sans toucher au code Arduino.
+
+5. Test final :
+
+Exécute le script AutoHotkey (open_apps.ahk).
+Téléverse le code Arduino modifié.
+Teste les boutons en mode "Bureautique" :
+
+Les applications devraient s'ouvrir correctement en utilisant les raccourcis AutoHotkey.
+
