@@ -8,9 +8,9 @@
 #include "logo_intro.h"
 
 // ICONS
-#include "icons_bureau.h"
-#include "icons_stream.h"
-#include "icons_davinci.h"
+#include "icons_h/icons_bureau.h"
+#include "icons_h/icons_stream.h"
+#include "icons_h/icons_davinci.h"
 
 // POLICE
 #include <Fonts/FreeSansBold12pt7b.h>
@@ -27,9 +27,9 @@
 
 // ICONS DES MODES
 // #include "mode_bureau.h"
-#include "mode_stream.h"
-#include "mode_davinci.h"
-#include "mode_windows.h"
+#include "mode_icons/mode_stream.h"
+#include "mode_icons/mode_davinci.h"
+#include "mode_icons/mode_windows.h"
 
 // Pour les touches multimédia (volume)
 #include <HID-Project.h>

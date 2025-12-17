@@ -47,5 +47,5 @@ Un MacroPad personnalisé avec écran OLED, encodeur rotatif et 3 touches progra
 1. cd C:\devapp\08.MacroPad\IDE\macropad_sketch_V1_3x1
 2. git status
 3. git add .
-4. git commit -m "Description claire des modifications apportées"
+4. git commit -m "Commit"
 5. git push origin main
