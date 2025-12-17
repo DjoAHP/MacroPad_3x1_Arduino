@@ -12,12 +12,14 @@
 #include "mode_icons/mode_stream.h"
 #include "mode_icons/mode_davinci.h"
 #include "mode_icons/mode_windows.h"
+#include "mode_icons/mode_illustrator.h"
 // LOGO INTRO
 #include "logo/logo_intro.h"
 // ICONS
 #include "icons_h/icons_bureau.h"
 #include "icons_h/icons_stream.h"
 #include "icons_h/icons_davinci.h"
+#include "icons_h/icons_illustrator.h"
 
 // POLICE
 #include <Fonts/FreeSansBold12pt7b.h>
@@ -56,7 +58,7 @@ int lastEncoderPos = 0;
 int encoderPos = 0;
 
 // Images des modes
-const unsigned char* modeImages[] = { mode_windows, mode_stream, mode_davinci };
+const unsigned char* modeImages[] = { mode_windows, mode_stream, mode_davinci, mode_illustrator };
 
 // ---------- DEFINITION POUR BOUTONS ----------
 // Broche du bouton de l'encodeur
@@ -70,9 +72,9 @@ bool buttonStates[3] = { false, false, false };
 bool lastButtonStates[3] = { false, false, false };
 
 // ---------- DEFINITION DES MODES ----------
-const char* modes[] = { "Bureautique", "Stream", "DaVinci Resolve" };
-const char* shortModes[] = { "WINDOWS", "OBS", "DAVINCI" };  // POUR LE MENU IMAGE
-const int NB_MODES = 3;
+const char* modes[] = { "Bureautique", "Stream", "DaVinci Resolve", "Illustrator" };
+const char* shortModes[] = { "WINDOWS", "OBS", "DAVINCI", "ILLUSTRA." };  // POUR LE MENU IMAGE
+const int NB_MODES = 4;
 int currentMode = 0;
 
 // Variables globales
@@ -91,7 +93,7 @@ struct Shortcut {
   char key3;
 };
 
-// Raccourcis pour OBS
+// Raccourcis pour le mode OBS
 const Shortcut streamShortcuts[] = {
   { KEY_LEFT_CTRL, KEY_LEFT_ALT, '1' },  // OBS : Changer de scène 1
   { KEY_LEFT_CTRL, KEY_LEFT_ALT, '2' },  // OBS : Rec/stop
@@ -104,6 +106,14 @@ const Shortcut montageShortcuts[] = {
   { KEY_LEFT_CTRL, KEY_LEFT_ALT, '5' },  // Davinci Resolve : Cute
   { KEY_LEFT_CTRL, KEY_LEFT_ALT, '6' }   // Davinci Resolve : FD
 };
+
+// Raccourcis pour le mode Adobe Illustrator
+const Shortcut illustratorShortcuts[] = {
+  { KEY_LEFT_CTRL, KEY_LEFT_SHIFT, 'i' },  // Exemple : Ouvrir le panneau Info
+  { KEY_LEFT_CTRL, KEY_LEFT_SHIFT, 'o' },  // Exemple : Ouvrir le panneau Contour
+  { KEY_LEFT_CTRL, KEY_LEFT_SHIFT, 'g' }   // Exemple : Ouvrir le panneau Grille
+};
+
 
 // ---------- PROTOTYPES DES FONCTIONS ----------
 void updateDisplay();
@@ -175,25 +185,18 @@ void updateDisplay() {
   display.setTextColor(SSD1306_WHITE);
 
   if (inMainMenu) {
-    // Utiliser la police personnalisée pour le nom du mode
     display.setFont(&Orbitron_Medium_10);
-
-    // Affichage du nom du mode à gauche avec un espacement
-    int textX = 7;   // Espacement de 7 pixels depuis le bord gauche
-    int textY = 22;  // Ajustement pour centrer verticalement avec la nouvelle police
+    int textX = 7;
+    int textY = 22;
     display.setCursor(textX, textY);
     display.print(shortModes[currentMode]);
 
-    // Revenir à la police par défaut
     display.setFont();
-
-    // Affichage de l'image du mode actuel à droite
-    int imageX = SCREEN_WIDTH - 42;         // Position X pour aligner l'image à droite
-    int imageY = (SCREEN_HEIGHT - 32) / 2;  // Centrer verticalement l'image
+    int imageX = SCREEN_WIDTH - 42;
+    int imageY = (SCREEN_HEIGHT - 32) / 2;
     display.drawBitmap(imageX, imageY, modeImages[currentMode], 32, 32, SSD1306_WHITE);
   } else {
-    // Affichage des modes actifs (comme avant)
-    display.setFont();  // Assure-toi que la police par défaut est utilisée
+    display.setFont();
     display.setTextSize(1);
     if (currentMode == 0) {
       display.setCursor(0, 0);
@@ -217,10 +220,17 @@ void updateDisplay() {
       drawIcon(davinci_left_icon, 22, 15);
       drawIcon(davinci_cut_icon, 58, 15);
       drawIcon(davinci_right_icon, 94, 15);
+    } else if (currentMode == 3) {
+      display.setCursor(0, 0);
+      display.print("> Illustrator (o)");
+      drawIcon(illu_selection_icon, 22, 15);
+      drawIcon(illu_direct_icon, 58, 15);
+      drawIcon(illu_pipette_icon, 94, 15);
     }
   }
   display.display();
 }
+
 
 
 
@@ -268,7 +278,7 @@ void loop() {
   // Lecture de l'encodeur
   int newEncoderPos = myEnc.read() / 4;
   if (newEncoderPos != lastEncoderPos) {
-    lastActivityTime = currentTime;  // Utilisation de currentTime
+    lastActivityTime = currentTime;
     if (!screenOn) {
       screenOn = true;
       updateDisplay();
@@ -293,10 +303,22 @@ void loop() {
           BootKeyboard.press(KEY_RIGHT_ARROW);
           BootKeyboard.releaseAll();
         }
+      } else if (currentMode == 3) {
+        // Zoom/Dézoom pour Adobe Illustrator
+        if (newEncoderPos > lastEncoderPos) {
+          BootKeyboard.press(KEY_LEFT_ALT);  // Utilise Alt au lieu de Ctrl
+          BootKeyboard.press('-');           // Dézoom
+          BootKeyboard.releaseAll();
+        } else {
+          BootKeyboard.press(KEY_LEFT_ALT);  // Utilise Alt au lieu de Ctrl
+          BootKeyboard.press('=');           // Zoom
+          BootKeyboard.releaseAll();
+        }
       }
     }
     lastEncoderPos = newEncoderPos;
   }
+
 
   // Gestion de la veille de l'écran
   if (currentTime - lastActivityTime > screenTimeout && screenOn) {
@@ -340,6 +362,12 @@ void handleButtonPress(int buttonIndex) {
       }
     } else if (currentMode == 2) {  // Mode Davinci Resolve
       Shortcut s = montageShortcuts[buttonIndex];
+      BootKeyboard.press(s.key1);
+      BootKeyboard.press(s.key2);
+      BootKeyboard.press(s.key3);
+      BootKeyboard.releaseAll();
+    } else if (currentMode == 3) {  // Mode Illustrator
+      Shortcut s = illustratorShortcuts[buttonIndex];
       BootKeyboard.press(s.key1);
       BootKeyboard.press(s.key2);
       BootKeyboard.press(s.key3);
