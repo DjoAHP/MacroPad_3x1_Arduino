@@ -25,13 +25,11 @@
 #include <Fonts/Org_01.h>
 // #include <Fonts/DejaVu_Sans_Bold_9.h>
 
-
-
-
 // ICONS DES MODES
-#include "mode_bureau.h"
+// #include "mode_bureau.h"
 #include "mode_stream.h"
 #include "mode_davinci.h"
+#include "mode_windows.h"
 
 // Pour les touches multimédia (volume)
 #include <HID-Project.h>
@@ -49,7 +47,7 @@ int lastEncoderPos = 0;
 int encoderPos = 0;
 
 // Images des modes
-const unsigned char* modeImages[] = { mode_bureau, mode_stream, mode_davinci };
+const unsigned char* modeImages[] = { mode_windows, mode_stream, mode_davinci };
 
 // ---------- DEFINITION POUR BOUTONS ----------
 // Broche du bouton de l'encodeur
@@ -64,7 +62,7 @@ bool lastButtonStates[3] = { false, false, false };
 
 // ---------- DEFINITION DES MODES ----------
 const char* modes[] = { "Bureautique", "Stream", "DaVinci Resolve" };
-const char* shortModes[] = { "Bureau", "OBS", "DaVinci" };  // POUR LE MENU IMAGE
+const char* shortModes[] = { "Windows", "OBS", "DaVinci" };  // POUR LE MENU IMAGE
 const int NB_MODES = 3;
 int currentMode = 0;
 
@@ -302,7 +300,7 @@ void loop() {
 // ---------- GESTION DES BOUTONS ----------
 void handleButtonPress(int buttonIndex) {
   if (!inMainMenu) {         // Si on est en mode actif
-    if (currentMode == 0) {  // Mode Bureautique
+    if (currentMode == 0) {  // Mode Windows
       if (buttonIndex == 0) {
         BootKeyboard.press(KEY_LEFT_CTRL);
         BootKeyboard.press(KEY_LEFT_ALT);
